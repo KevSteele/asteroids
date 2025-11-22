@@ -33,6 +33,7 @@ def main():
 
         screen.fill("black")
         updatable.update(dt)
+        player.shoot_cooldown = player.shoot_cooldown - dt
         for dude in drawable:
             dude.draw(screen)
         for ass in asteroids:
