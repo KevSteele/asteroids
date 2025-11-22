@@ -33,7 +33,6 @@ def main():
 
         screen.fill("black")
         updatable.update(dt)
-        player.shoot_cooldown = player.shoot_cooldown - dt
         for dude in drawable:
             dude.draw(screen)
         for ass in asteroids:
@@ -41,6 +40,11 @@ def main():
                 log_event("player_hit")
                 print("Game Over!")
                 sys.exit()
+            for shot in shots:
+                if ass.collides_with(shot):
+                    log_event("asteroid_shot")
+                    ass.split()
+                    shot.kill()
         pygame.display.flip()
         dt = clock.tick(60)/1000
 
